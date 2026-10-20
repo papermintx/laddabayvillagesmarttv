@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1366, height=768, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Ladda Bay Village</title>
+    <link rel="icon" type="image/jpeg" href="assets/logo/ladda%201.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HOME SCREEN -->
+    <div id="home-screen" class="screen active">
+        <div class="background-container">
+            <img id="hotel-bg" src="assets/background/ladda%201.jpg" alt="" class="hotel-background">
+            <div class="overlay"></div>
+        </div>
+        
+        <div class="home-content">
+            <div class="hotel-branding">
+            </div>
+            
+            <nav class="main-navigation" id="main-nav">
+                <button class="nav-btn" data-category="room" tabindex="-1">
+                    <div class="nav-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 38V20c0-1.1.9-2 2-2h32c1.1 0 2 .9 2 2v18"/>
+                            <path d="M6 38h36"/>
+                            <path d="M10 38V28h8v10"/>
+                            <path d="M30 38V28h8v10"/>
+                            <path d="M10 26c0-2.2 1.8-4 4-4h20c2.2 0 4 1.8 4 4v2H10v-2z"/>
+                            <path d="M14 18v-4c0-1.1.9-2 2-2h16c1.1 0 2 .9 2 2v4"/>
+                        </svg>
+                    </div>
+                    <span class="nav-label">ROOM</span>
+                </button>
+                
+                <button class="nav-btn" data-category="menu" tabindex="-1">
+                    <div class="nav-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 6v10c0 2.2-1.8 4-4 4v0c-2.2 0-4-1.8-4-4V6"/>
+                            <path d="M8 6v36"/>
+                            <path d="M36 6c-3.3 0-6 2.7-6 6v8c0 3.3 2.7 6 6 6v0c3.3 0 6-2.7 6-6V12c0-3.3-2.7-6-6-6z"/>
+                            <path d="M36 18v24"/>
+                            <path d="M32 42h8"/>
+                        </svg>
+                    </div>
+                    <span class="nav-label">MENU</span>
+                </button>
+                
+                <button class="nav-btn" data-category="activity" tabindex="-1">
+                    <div class="nav-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M24 44s14-10 14-22c0-7.7-6.3-14-14-14S10 14.3 10 22c0 12 14 22 14 22z"/>
+                            <circle cx="24" cy="22" r="5"/>
+                        </svg>
+                    </div>
+                    <span class="nav-label">ACTIVITY</span>
+                </button>
+                
+                <button class="nav-btn" data-category="hotline" tabindex="-1">
+                    <div class="nav-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M38.4 32.4l-5.4-2.4c-1.2-.6-2.6-.2-3.4.8l-2 2.4c-5.4-2.8-9.8-7.2-12.6-12.6l2.4-2c1-1 1.4-2.4.8-3.6L15.6 9.6c-.6-1.2-1.8-2-3.2-2H8c-2 0-3.6 1.6-3.6 3.6 0 16.8 13.6 30.4 30.4 30.4 2 0 3.6-1.6 3.6-3.6v-4.4c0-1.2-.6-2.4-1.6-3z"/>
+                        </svg>
+                    </div>
+                    <span class="nav-label">HOTLINE</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- CATEGORY SCREEN -->
+    <div id="category-screen" class="screen">
+        <div class="category-header">
+            <button id="back-btn" class="back-button" tabindex="-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5"/>
+                    <path d="M12 19l-7-7 7-7"/>
+                </svg>
+                <span>BACK</span>
+            </button>
+            <h2 id="category-title" class="category-title">ROOM</h2>
+        </div>
+        
+        <div class="poster-viewer">
+            <div class="poster-container">
+                <img id="current-poster" src="" alt="Poster" class="poster-image">
+            </div>
+            
+            <div class="poster-controls">
+                <button id="prev-btn" class="control-btn prev-btn" tabindex="-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                
+                <div class="poster-indicator" id="poster-indicator">
+                    <span class="indicator-text">1 / 1</span>
+                    <div class="indicator-dots" id="indicator-dots"></div>
+                </div>
+                
+                <button id="next-btn" class="control-btn next-btn" tabindex="-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
