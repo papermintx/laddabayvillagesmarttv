@@ -11,37 +11,57 @@ const categories = {
     room: {
         title: 'ROOM',
         posters: [
-            'assets/room/Room.jpg.jpeg'
+            'assets/room/T.png',
+            'assets/room/V%201.png',
+            'assets/room/V2.png'
         ]
     },
     menu: {
         title: 'MENU',
         posters: [
-            'assets/menu/menu%201.jpeg',
-            'assets/menu/menu%202.jpeg',
-            'assets/menu/menu%203.jpeg',
-            'assets/menu/menu%204.jpeg',
-            'assets/menu/menu%205.jpeg',
-            'assets/menu/menu%206.jpeg',
-            'assets/menu/menu%207.jpeg',
-            'assets/menu/menu%208.jpeg',
-            'assets/menu/menu%209.jpeg',
-            'assets/menu/qr%20resto.jpeg'
+            'assets/menu/Buku%20Resto%20Depan.png',
+            'assets/menu/Buku%20Resto%20Depan%20(2).png',
+            'assets/menu/Breakfast%20Set.png',
+            'assets/menu/Indonesia.png',
+            'assets/menu/Indonesia%20(2).png',
+            'assets/menu/Pasta.png',
+            'assets/menu/Pasta%20(2).png',
+            'assets/menu/Snack%20%26%20Seafood.png',
+            'assets/menu/Snack%20%26%20Seafood%20(2).png',
+            'assets/menu/New%20Menu.png',
+            'assets/menu/Beverage.png'
+        ]
+    },
+    destination: {
+        title: 'DESTINATION',
+        posters: [
+            'assets/destination/20.png'
+        ]
+    },
+    'beach-club': {
+        title: 'BEACH CLUB',
+        posters: [
+            'assets/beach%20club/24.png',
+            'assets/beach%20club/25.png'
+        ]
+    },
+    regulations: {
+        title: 'REGULATIONS',
+        posters: [
+            'assets/regulations/6.png'
         ]
     },
     activity: {
         title: 'ACTIVITY',
         posters: [
-            'assets/activity/act%201.jpeg',
-            'assets/activity/act%202.jpeg',
-            'assets/activity/act%203.jpeg',
-            'assets/activity/act%204.jpeg'
+            'assets/activity/22.png',
+            'assets/activity/23.png'
         ]
     },
     'hotline': {
         title: 'HOTLINE',
         posters: [
-            'assets/hotline/no%20hotline.jpeg'
+            'assets/hotline/21.png'
         ]
     }
 };
@@ -85,17 +105,37 @@ function init() {
 }
 
 function setupBackgroundImage() {
-    const bgImage = document.getElementById('hotel-bg');
-    if (!bgImage) return;
-    
-    bgImage.addEventListener('error', function() {
+    const bgVideo = document.getElementById('hotel-bg');
+    if (!bgVideo) return;
+
+    // Coba nyalakan suara; kalau browser blokir autoplay bersuara,
+    // mulai dari mute lalu unmute saat interaksi pertama (remote/click).
+    bgVideo.volume = 1;
+    const tryUnmute = function() {
+        bgVideo.muted = false;
+        bgVideo.volume = 1;
+        const p = bgVideo.play();
+        if (p && p.catch) p.catch(function() {});
+    };
+
+    bgVideo.muted = true;
+    const p = bgVideo.play();
+    if (p && p.then) {
+        p.then(function() {
+            // Autoplay diterima — langsung buka suara
+            tryUnmute();
+        }).catch(function() {
+            // Browser minta interaksi dulu
+            document.addEventListener('keydown', tryUnmute, { once: true });
+            document.addEventListener('click', tryUnmute, { once: true });
+        });
+    } else {
+        tryUnmute();
+    }
+
+    bgVideo.addEventListener('error', function() {
         this.style.display = 'none';
     });
-    
-    // Trigger load check if image is already cached
-    if (bgImage.complete && bgImage.naturalWidth === 0) {
-        bgImage.style.display = 'none';
-    }
 }
 
 // ========================================

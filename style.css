@@ -86,7 +86,7 @@ html {
 #home-screen {
     display: flex;
     flex-direction: column;
-    background-color: #ffffff;
+    background-color: transparent;
 }
 
 /* Background Container */
@@ -95,19 +95,19 @@ html {
     top: 0;
     left: 0;
     width: 100%;
-    height: calc(100% - 130px);
-    background-color: #ffffff;
+    height: 100%;
+    background-color: transparent;
     overflow: hidden;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
-    padding: 3vh 22vw 15vh;
+    padding: 0;
 }
 
 .hotel-background {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
 }
 
 .overlay {
@@ -189,11 +189,13 @@ html {
     align-items: flex-start;
     flex-wrap: nowrap;
     gap: clamp(0.6rem, 1.6vw, 2rem);
-    padding: 2vh 2vw 3vh;
-    margin: 0;
+    padding: clamp(1rem, 2.2vh, 1.8rem) clamp(1.5rem, 3vw, 3.5rem);
+    margin: 0 auto clamp(1.2rem, 4.5vh, 3.5rem);
+    width: fit-content;
+    max-width: 96vw;
     background: transparent;
     border: none;
-    border-radius: 0;
+    border-radius: clamp(24px, 3vw, 44px);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     flex-shrink: 0;
@@ -229,10 +231,10 @@ html {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: clamp(52px, 5vw, 78px);
-    height: clamp(52px, 5vw, 78px);
+    width: clamp(66px, 6.2vw, 96px);
+    height: clamp(66px, 6.2vw, 96px);
     background: transparent;
-    border: 1.5px solid rgba(201, 162, 39, 0.55);
+    border: 3px solid rgba(201, 162, 39, 0.9);
     border-radius: 50%;
     color: var(--primary-gold);
     transition: all var(--transition-normal);
@@ -251,15 +253,15 @@ html {
 }
 
 .nav-icon svg {
-    width: 56%;
-    height: 56%;
+    width: 62%;
+    height: 62%;
 }
 
 /* Navigation Label */
 .nav-label {
-    font-size: clamp(0.58rem, 0.85vw, 0.8rem);
-    font-weight: 500;
-    letter-spacing: 0.1em;
+    font-size: clamp(0.68rem, 1vw, 0.95rem);
+    font-weight: 600;
+    letter-spacing: 0.12em;
     color: var(--primary-gold);
     transition: color var(--transition-normal);
     white-space: nowrap;
@@ -550,13 +552,14 @@ html {
     }
     
     .nav-icon {
-        width: clamp(46px, 4.6vw, 58px);
-        height: clamp(46px, 4.6vw, 58px);
+        width: clamp(56px, 5.4vw, 70px);
+        height: clamp(56px, 5.4vw, 70px);
+        border-width: 3px;
     }
     
     .nav-label {
-        font-size: 0.6rem;
-        letter-spacing: 0.06em;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
     }
     
     .control-btn {
