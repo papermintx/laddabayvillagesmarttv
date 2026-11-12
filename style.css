@@ -186,14 +186,16 @@ html {
 .main-navigation {
     display: flex;
     justify-content: center;
-    gap: clamp(1rem, 3vw, 3rem);
-    padding: 2.5vh 4vw;
-    margin: 0 3vw 3vw;
-    background: rgba(11, 11, 11, 0.75);
-    border-top: 1px solid rgba(201, 162, 39, 0.2);
-    border-radius: 8px;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    gap: clamp(0.6rem, 1.6vw, 2rem);
+    padding: 2vh 2vw 3vh;
+    margin: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     flex-shrink: 0;
 }
 
@@ -202,67 +204,73 @@ html {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.7rem;
-    padding: 1.2rem 2rem;
-    min-width: clamp(100px, 12vw, 155px);
+    gap: clamp(0.4rem, 0.9vh, 0.75rem);
+    padding: 0;
+    min-width: 0;
     background: transparent;
-    border: 1.5px solid rgba(201, 162, 39, 0.2);
-    border-radius: 6px;
+    border: none;
+    border-radius: 0;
     cursor: pointer;
-    transition: all var(--transition-normal);
+    transition: transform var(--transition-normal);
 }
 
 .nav-btn:hover {
-    background: rgba(201, 162, 39, 0.08);
-    border-color: rgba(201, 162, 39, 0.4);
+    background: transparent;
 }
 
 .nav-btn.focused {
-    background: rgba(201, 162, 39, 0.12);
-    border-color: var(--primary-gold);
-    transform: scale(1.04);
-    box-shadow:
-        0 0 25px rgba(201, 162, 39, 0.25),
-        inset 0 0 25px rgba(201, 162, 39, 0.06);
+    background: transparent;
+    transform: scale(1.07);
+    box-shadow: none;
 }
 
 /* Navigation Icon */
 .nav-icon {
-    width: clamp(36px, 4vw, 52px);
-    height: clamp(36px, 4vw, 52px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(52px, 5vw, 78px);
+    height: clamp(52px, 5vw, 78px);
+    background: transparent;
+    border: 1.5px solid rgba(201, 162, 39, 0.55);
+    border-radius: 50%;
     color: var(--primary-gold);
-    transition: color var(--transition-normal);
+    transition: all var(--transition-normal);
 }
 
 .nav-btn:hover .nav-icon {
+    border-color: var(--light-gold);
     color: var(--light-gold);
+    box-shadow: 0 0 16px rgba(201, 162, 39, 0.35);
 }
 
 .nav-btn.focused .nav-icon {
+    border-color: var(--light-gold);
     color: var(--light-gold);
+    box-shadow: 0 0 22px rgba(201, 162, 39, 0.5);
 }
 
 .nav-icon svg {
-    width: 100%;
-    height: 100%;
+    width: 56%;
+    height: 56%;
 }
 
 /* Navigation Label */
 .nav-label {
-    font-size: clamp(0.7rem, 1.1vw, 0.9rem);
+    font-size: clamp(0.58rem, 0.85vw, 0.8rem);
     font-weight: 500;
-    letter-spacing: 0.12em;
-    color: var(--warm-neutral);
+    letter-spacing: 0.1em;
+    color: var(--primary-gold);
     transition: color var(--transition-normal);
     white-space: nowrap;
 }
 
 .nav-btn:hover .nav-label {
-    color: var(--white);
+    color: var(--light-gold);
 }
 
 .nav-btn.focused .nav-label {
-    color: var(--white);
+    color: var(--light-gold);
 }
 
 /* ========================================
@@ -500,13 +508,16 @@ html {
     }
     
     .nav-btn {
-        min-width: 170px;
-        padding: 1.5rem 2.5rem;
+        gap: 0.85rem;
     }
     
     .nav-icon {
-        width: 58px;
-        height: 58px;
+        width: 88px;
+        height: 88px;
+    }
+    
+    .nav-label {
+        font-size: clamp(0.8rem, 0.75vw, 1rem);
     }
     
     .control-btn {
@@ -535,18 +546,17 @@ html {
     }
     
     .nav-btn {
-        min-width: 105px;
-        padding: 1rem 1.4rem;
-        gap: 0.5rem;
+        gap: 0.45rem;
     }
     
     .nav-icon {
-        width: 36px;
-        height: 36px;
+        width: clamp(46px, 4.6vw, 58px);
+        height: clamp(46px, 4.6vw, 58px);
     }
     
     .nav-label {
-        font-size: 0.65rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.06em;
     }
     
     .control-btn {
