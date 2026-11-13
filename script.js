@@ -105,35 +105,64 @@ function init() {
 }
 
 function setupBackgroundImage() {
-    const bgVideo = document.getElementById('hotel-bg');
-    if (!bgVideo) return;
+    const v = document.getElementById('hotel-bg');
+    if (!v) return;
 
-    // Coba nyalakan suara; kalau browser blokir autoplay bersuara,
-    // mulai dari mute lalu unmute saat interaksi pertama (remote/click).
-    bgVideo.volume = 1;
-    const tryUnmute = function() {
-        bgVideo.muted = false;
-        bgVideo.volume = 1;
-        const p = bgVideo.play();
-        if (p && p.catch) p.catch(function() {});
+    let soundOn = false;
+
+    const safePlay = function() {
+        try {
+            const p = v.play();
+            if (p && p.catch) p.catch(function() {});
+        } catch (e) {}
     };
 
-    bgVideo.muted = true;
-    const p = bgVideo.play();
-    if (p && p.then) {
-        p.then(function() {
-            // Autoplay diterima — langsung buka suara
-            tryUnmute();
-        }).catch(function() {
-            // Browser minta interaksi dulu
-            document.addEventListener('keydown', tryUnmute, { once: true });
-            document.addEventListener('click', tryUnmute, { once: true });
-        });
-    } else {
-        tryUnmute();
-    }
+    // Mode aman: video SELALU bergerak (bisu dulu)
+    const startMuted = function() {
+        v.muted = true;
+        v.volume = 1;
+        safePlay();
+    };
 
-    bgVideo.addEventListener('error', function() {
+    // Buka suara; kalau browser menolak/menjeda, balik ke mode aman
+    const trySound = function() {
+        v.muted = false;
+        v.volume = 1;
+        safePlay();
+        setTimeout(function() {
+            if (v.paused) {
+                startMuted();
+            } else if (!v.muted) {
+                soundOn = true;
+            }
+        }, 300);
+    };
+
+    // 1. Mulai bergerak (muted = selalu diizinkan autoplay)
+    startMuted();
+
+    // 2. Coba langsung buka suara
+    trySound();
+
+    // 3. Watchdog: kalau video berhenti/stuck, nyalakan lagi otomatis
+    setInterval(function() {
+        if (v.paused && !v.seeking && !v.ended) startMuted();
+    }, 2000);
+
+    // 4. Suara nyala saat interaksi pertama (tekan remote / klik) — dicoba terus sampai berhasil
+    const onInteract = function() {
+        if (!soundOn) trySound();
+    };
+    ['keydown', 'click', 'touchstart', 'pointerdown'].forEach(function(ev) {
+        document.addEventListener(ev, onInteract, { passive: true });
+    });
+
+    // 5. Kalau tab sempat disembunyikan, resume saat tampil lagi
+    document.addEventListener('visibilitychange', function() {
+        if (!document.hidden && v.paused) startMuted();
+    });
+
+    v.addEventListener('error', function() {
         this.style.display = 'none';
     });
 }
