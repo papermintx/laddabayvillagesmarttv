@@ -57,8 +57,7 @@ const categories = {
     activity: {
         title: 'ACTIVITY',
         posters: [
-            'assets/activity/22.png',
-            'assets/activity/23.png'
+            'assets/activity/act%201.png'
         ]
     },
     'hotline': {
