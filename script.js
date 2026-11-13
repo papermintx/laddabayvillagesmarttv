@@ -20,7 +20,7 @@ const categories = {
         title: 'MENU',
         posters: [
             'assets/menu/Buku%20Resto%20Depan.png',
-            'assets/menu/Buku%20Resto%20Depan%20(2).png',
+            'assets/menu/baru%204.png',
             'assets/menu/Breakfast%20Set.png',
             'assets/menu/Indonesia.png',
             'assets/menu/Indonesia%20(2).png',
