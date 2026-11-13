@@ -44,8 +44,8 @@ const categories = {
     'beach-club': {
         title: 'BEACH CLUB',
         posters: [
-            'assets/beach%20club/24.png',
-            'assets/beach%20club/25.png'
+            'assets/beach%20club/las%201.png',
+            'assets/beach%20club/las%202.png'
         ]
     },
     regulations: {
