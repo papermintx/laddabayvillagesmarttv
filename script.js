@@ -25,11 +25,12 @@ const categories = {
             'assets/menu/Indonesia.png',
             'assets/menu/Indonesia%20(2).png',
             'assets/menu/Pasta.png',
-            'assets/menu/Pasta%20(2).png',
+            'assets/menu/baru%201.png',
             'assets/menu/Snack%20%26%20Seafood.png',
             'assets/menu/Snack%20%26%20Seafood%20(2).png',
             'assets/menu/New%20Menu.png',
-            'assets/menu/Beverage.png'
+            'assets/menu/baru%202.png',
+            'assets/menu/baru%203.png'
         ]
     },
     destination: {
