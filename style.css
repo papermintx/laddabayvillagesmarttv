@@ -222,8 +222,9 @@ html {
 
 .nav-btn.focused {
     background: transparent;
-    transform: scale(1.07);
+    transform: scale(1.12);
     box-shadow: none;
+    filter: drop-shadow(0 0 14px rgba(255, 214, 90, 0.95)) drop-shadow(0 0 40px rgba(230, 199, 102, 0.7));
 }
 
 /* Navigation Icon */
@@ -247,9 +248,13 @@ html {
 }
 
 .nav-btn.focused .nav-icon {
-    border-color: var(--light-gold);
-    color: var(--light-gold);
-    box-shadow: 0 0 22px rgba(201, 162, 39, 0.5);
+    border-color: #FFE08A;
+    color: #FFEDB8;
+    box-shadow:
+        0 0 16px rgba(255, 214, 90, 0.95),
+        0 0 38px rgba(255, 199, 60, 0.8),
+        0 0 70px rgba(230, 160, 40, 0.5),
+        inset 0 0 18px rgba(255, 214, 90, 0.45);
 }
 
 .nav-icon svg {
@@ -272,7 +277,10 @@ html {
 }
 
 .nav-btn.focused .nav-label {
-    color: var(--light-gold);
+    color: #FFEDB8;
+    text-shadow:
+        0 0 10px rgba(255, 214, 90, 0.95),
+        0 0 28px rgba(255, 199, 60, 0.7);
 }
 
 /* ========================================
