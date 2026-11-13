@@ -36,7 +36,9 @@ const categories = {
     destination: {
         title: 'DESTINATION',
         posters: [
-            'assets/destination/20.png'
+            'assets/destination/des%201.png',
+            'assets/destination/des%203.png',
+            'assets/destination/des%202.png'
         ]
     },
     'beach-club': {
