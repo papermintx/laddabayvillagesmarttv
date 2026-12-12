@@ -14,7 +14,15 @@ jobs:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
           port: ${{ secrets.SSH_PORT }}
           script: |
+            set -e
+            mkdir -p /home/laddabay/smarttv
             cd /home/laddabay/smarttv
-            git pull origin main
+            if [ ! -d ".git" ]; then
+              git init
+            fi
+            git remote set-url origin https://github.com/papermintx/laddabayvillagesmarttv.git 2>/dev/null || git remote add origin https://github.com/papermintx/laddabayvillagesmarttv.git
+            git fetch origin main
+            git checkout -f -B main FETCH_HEAD
