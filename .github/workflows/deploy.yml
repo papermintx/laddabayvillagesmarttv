@@ -8,21 +8,13 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Pull update di cPanel via SSH
-        uses: appleboy/ssh-action@v1
+      - uses: actions/checkout@v4
+
+      - name: Upload ke public_html/smarttv via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          passphrase: ${{ secrets.SSH_PASSPHRASE }}
-          port: ${{ secrets.SSH_PORT }}
-          script: |
-            set -e
-            mkdir -p /home/laddabay/smarttv
-            cd /home/laddabay/smarttv
-            if [ ! -d ".git" ]; then
-              git init
-            fi
-            git remote set-url origin https://github.com/papermintx/laddabayvillagesmarttv.git 2>/dev/null || git remote add origin https://github.com/papermintx/laddabayvillagesmarttv.git
-            git fetch origin main
-            git checkout -f -B main FETCH_HEAD
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
