@@ -1,0 +1,16 @@
+Options -Indexes
+DirectoryIndex index.html index.php
+
+# Cegah cache lama pada HTML, JSON, JS, dan CSS di browser Smart TV
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm|json|js|css)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires 0
+  </FilesMatch>
+
+  # Validasi ulang gambar jika ada gambar baru dengan nama file yang sama
+  <FilesMatch "\.(jpg|jpeg|png|gif|webp|svg)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
